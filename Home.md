@@ -1,4 +1,5 @@
-### Generating Random Forest PMML in R
+## Random Forest
+### Generating  PMML in R
 
 ```R
 
@@ -26,7 +27,7 @@ iris.rf = randomForest(Species ~ ., data = iris, ntree = 7)
 r2pmml(iris.rf, "iris_rf.pmml")
 ```
 
-### Classifying in ruby by Random Forest PMML 
+### Classifying in ruby by PMML 
 
 ```ruby
 
@@ -36,4 +37,9 @@ random_forest.predict(features)
 random_forest.decisions_count(features)
 
 ```
+
+## Gradient Boosted model
+### Generating  PMML in R
+
+### Classifying in ruby by PMML 
 
