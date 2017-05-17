@@ -12,9 +12,28 @@ library("devtools")
 install_github(repo = "jpmml/r2pmml")
 library("r2pmml")
 
-# Create random forest model from the Iris dataset
+# Inspect the Iris dataset
+# https://en.wikipedia.org/wiki/Iris_flower_data_set
+
+iris
+
+# Train random forest model from the Iris dataset
 
 iris.rf = randomForest(Species ~ ., data = iris, ntree = 7)
 
+# Generate PMML from Random Forest model 
+
 r2pmml(iris.rf, "iris_rf.pmml")
 ```
+
+### Classifying in ruby by Random Forest PMML 
+
+```ruby
+
+random_forest = Scourby.get_model 'random_forest.pmml'
+features = {a: 1, b: true, c: 'YES'}
+random_forest.predict(features)
+random_forest.decisions_count(features)
+
+```
+
