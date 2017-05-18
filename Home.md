@@ -3,28 +3,29 @@
 
 ```R
 
-# Install and require randomForest, r2pmml packages
+# Install and require randomForest, pmml packages
 
 install.packages('randomForest')
+install.packages('pmml')
 library("randomForest")
+library('pmml')
 
-library("devtools")
+# Login to Kaggle and download titanic dataset 
+# https://www.kaggle.com/c/titanic/data 
+# Move file to dir and and load CSV to data frame -
 
-install_github(repo = "jpmml/r2pmml")
-library("r2pmml")
+titanic.train <- read.table("titanic_train.csv", header = TRUE, sep = ",")
+titanic.train$Survived <- as.factor(titanic.train$Survived)
 
-# Inspect the Iris dataset
-# https://en.wikipedia.org/wiki/Iris_flower_data_set
+# Train RF model
 
-iris
+titanic.rf <- randomForest(Survived ~ Pclass + Sex + Fare + Embarked , data = titanic.train)
 
-# Train random forest model from the Iris dataset
+# Generate pmml from model
 
-iris.rf = randomForest(Species ~ ., data = iris, ntree = 7)
+pmml <- pmml(titanic.rf)
+saveXML(pmml, 'titanic_rf.pmml')
 
-# Generate PMML from Random Forest model 
-
-r2pmml(iris.rf, "iris_rf.pmml")
 ```
 
 ### Classifying in ruby by PMML 
