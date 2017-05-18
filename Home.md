@@ -19,7 +19,7 @@ titanic.train$Survived <- as.factor(titanic.train$Survived)
 
 # Train RF model
 
-titanic.rf <- randomForest(Survived ~ Pclass + Sex + Fare + Embarked , data = titanic.train)
+titanic.rf <- randomForest(Survived ~ . - Name - Cabin - Ticket,  data = titanic.train, na.action = na.roughfix)
 
 # Generate pmml from model
 
