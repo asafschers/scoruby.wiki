@@ -7,7 +7,7 @@
 
 install.packages('randomForest')
 install.packages('pmml')
-library("randomForest")
+library('randomForest')
 library('pmml')
 
 # Login to Kaggle and download titanic dataset 
@@ -34,10 +34,24 @@ saveXML(pmml, 'titanic_rf.pmml')
 
 ```ruby
 
-random_forest = Scourby.get_model 'random_forest.pmml'
-features = {a: 1, b: true, c: 'YES'}
+random_forest = Scoruby.get_model 'titanic_rf.pmml'
+features =  {
+        Sex: 'male',
+        Parch: 0,
+        Age: 30,
+        Fare: 9.6875,
+        Pclass: 2,
+        SibSp: 0,
+        Embarked: 'Q'       
+    }
+
 random_forest.predict(features)
+
+=> "0"
+
 random_forest.decisions_count(features)
+
+=> {"0"=>441, "1"=>59}
 
 ```
 
