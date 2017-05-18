@@ -12,7 +12,7 @@ library('pmml')
 
 # Login to Kaggle and download titanic dataset 
 # https://www.kaggle.com/c/titanic/data 
-# Move file to dir and and load CSV to data frame -
+# Load CSV to data frame -
 
 titanic.train <- read.table("titanic_train.csv", header = TRUE, sep = ",")
 titanic.train$Survived <- as.factor(titanic.train$Survived)
